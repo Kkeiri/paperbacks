@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { api, fmtDate, peso, STATUSES } from '../../api';
+import { api, fmtDate, peso } from '../../api';
 import { Stars, Stat } from '../../components/ui';
 import { PasswordCard } from '../../components/PasswordUI';
 import { Authors, Books, Categories } from './AdminManage';
 import { DeliveryReviews, Orders, Returns } from './AdminOrders';
 
 const TABS = ['Summary', 'Books', 'Categories', 'Authors', 'Orders', 'Returns', 'Reviews', 'Customers', 'Account'];
+const DELIVERY_STATUSES = ['pending', 'paid', 'shipped', 'delivered', 'cancelled'];
 
 export default function AdminDashboard() {
   const [tab, setTab] = useState('Summary');
@@ -39,12 +40,23 @@ export default function AdminDashboard() {
 
 function Summary() {
   const [s, setS] = useState(null);
+  const [orders, setOrders] = useState(null);
+
   useEffect(() => {
     api('/admin/summary').then(setS);
+    api('/orders')
+      .then((rows) => setOrders(Array.isArray(rows) ? rows : []))
+      .catch(() => setOrders([]));
   }, []);
-  if (!s) return <p>Loading...</p>;
 
-  const statusCount = Object.fromEntries(s.delivery.map((d) => [d.status, d.count]));
+  if (!s || orders === null) return <p>Loading...</p>;
+
+  const statusCount = Object.fromEntries(DELIVERY_STATUSES.map((st) => [st, 0]));
+  orders.forEach((o) => {
+    const st = String(o.status || '').toLowerCase();
+    if (st in statusCount) statusCount[st] += 1;
+  });
+
   const dist = Object.fromEntries(s.reviews.distribution.map((d) => [d.rating, d.count]));
 
   return (
@@ -106,8 +118,8 @@ function Summary() {
       <section>
         <h2 className="section-title">Delivery Summary</h2>
         <div className="stat-row !grid-cols-2 md:!grid-cols-5">
-          {STATUSES.map((st) => (
-            <Stat key={st} label={st[0].toUpperCase() + st.slice(1)} value={statusCount[st] || 0} />
+          {DELIVERY_STATUSES.map((st) => (
+            <Stat key={st} label={st[0].toUpperCase() + st.slice(1)} value={statusCount[st]} />
           ))}
         </div>
       </section>
