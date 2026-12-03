@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand: #6b4226;
+    --color-brand-dark: #4d2f1b;
+    --color-brand-light: #a9764f;
+    --color-cream: #fdfaf5;
+    --color-ink: #3a2e26;
+    --color-line: #d8c9b8;
+    --color-sand: #f5ece1;
+    --color-stripe: #f7f0e6;
+    --color-tint: #f0e2d0;
+    --color-danger: #b03a2e;
+    --color-success: #2e6b42;
+    --font-serif: Georgia, "Times New Roman", serif;
+}
+
+body {
+    @apply font-serif bg-cream text-ink leading-relaxed;
+}
+
+section {
+    @apply mb-6;
+}
+
+#site-header {
+    @apply bg-brand text-white text-center px-4 py-8;
+    background-image: linear-gradient(rgba(43, 28, 20, 0.72), rgba(43, 28, 20, 0.72)), url("/images/header-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#site-header h1 {
+    @apply text-3xl font-bold;
+}
+
+.tagline {
+    @apply italic mt-1 mb-4 text-sm;
+}
+
+nav {
+    @apply flex flex-wrap justify-center gap-2 text-sm;
+}
+
+.nav-link {
+    @apply px-3 py-1.5 rounded-md transition-colors duration-200 hover:bg-brand-light cursor-pointer;
+}
+
+.nav-link.active {
+    @apply bg-white text-brand font-bold;
+}
+
+#site-footer {
+    @apply bg-ink text-sand text-center p-4 mt-8 text-sm;
+}
+
+.site-main {
+    @apply max-w-[1000px] mx-auto px-4 py-6;
+}
+
+.section-title {
+    @apply text-xl font-bold text-brand border-b-2 border-brand pb-1.5 mb-4;
+}
+
+.table-wrap {
+    @apply overflow-x-auto mb-6 rounded-lg border border-line bg-white/60;
+}
+
+.data-table {
+    @apply w-full border-collapse text-sm;
+}
+
+.data-table th,
+.data-table td {
+    @apply border-b border-r border-line p-2 text-left align-middle;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    @apply border-r-0;
+}
+
+.data-table th {
+    @apply bg-brand text-white;
+}
+
+.data-table tr:nth-child(even) {
+    @apply bg-stripe;
+}
+
+.data-table tr:hover {
+    @apply bg-tint;
+}
+
+.data-table tr.grand-total {
+    @apply bg-tint;
+}
+
+.data-table td.cell-right {
+    @apply text-right;
+}
+
+.book-cover {
+    @apply w-14 mx-auto rounded-md shadow-md aspect-[2/3] object-cover;
+}
+
+.cover-lg {
+    @apply w-32 mx-auto rounded-md shadow-md aspect-[2/3] object-cover;
+}
+
+.btn {
+    @apply inline-block bg-brand text-white px-3.5 py-1.5 rounded-md text-sm whitespace-nowrap cursor-pointer hover:bg-brand-dark disabled:opacity-50;
+}
+
+.btn-light {
+    @apply inline-block bg-white text-brand border border-brand px-3.5 py-1.5 rounded-md text-sm whitespace-nowrap cursor-pointer hover:bg-sand disabled:opacity-50;
+}
+
+.btn-danger {
+    @apply inline-block bg-danger text-white px-3.5 py-1.5 rounded-md text-sm whitespace-nowrap cursor-pointer hover:opacity-90;
+}
+
+.link {
+    @apply text-brand underline hover:text-brand-dark;
+}
+
+.field {
+    @apply w-full p-2 mt-1 text-base border border-line rounded-md bg-white;
+}
+
+.label {
+    @apply block mt-3 text-sm;
+}
+
+.book-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-6;
+}
+
+.book-card {
+    @apply bg-white border border-line rounded-lg p-3 flex flex-col items-center text-center shadow-sm;
+}
+
+.stat-row {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-3 mb-4;
+}
+
+.stat-card {
+    @apply bg-white border border-line rounded-lg p-4 text-center;
+}
+
+.welcome-hero {
+    @apply min-h-screen flex items-center justify-center p-5 bg-brand;
+    background-image: linear-gradient(rgba(43, 28, 20, 0.55), rgba(43, 28, 20, 0.55)), url("/images/welcome-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-card {
+    @apply w-full max-w-[380px] bg-cream/95 rounded-xl p-6 shadow-2xl;
+}
+
+.auth-card h1 {
+    @apply text-center text-brand text-2xl font-bold mb-5;
+}
+
+.auth-tabs {
+    @apply flex flex-wrap mb-5 border-b-2 border-line;
+}
+
+.tab-btn {
+    @apply flex-1 py-2.5 px-3 bg-transparent text-ink cursor-pointer border-b-[3px] border-transparent text-sm;
+}
+
+.tab-btn.active {
+    @apply text-brand font-bold border-brand;
+}
+
+/* Shop category bar with scroll arrows */
+.cat-bar {
+    @apply flex items-center gap-2 mb-5 border-b-2 border-line;
+}
+
+.cat-track {
+    @apply flex-1 flex gap-1 overflow-x-auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.cat-track::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-tab {
+    @apply shrink-0 whitespace-nowrap py-2.5 px-4 bg-transparent text-ink cursor-pointer border-b-[3px] border-transparent text-sm hover:text-brand;
+}
+
+.cat-tab.active {
+    @apply text-brand font-bold border-brand;
+}
+
+.cat-arrow {
+    @apply shrink-0 w-8 h-8 mb-1 rounded-full border border-line bg-white text-brand text-2xl leading-none cursor-pointer hover:bg-sand disabled:opacity-30 disabled:cursor-default disabled:hover:bg-white;
+}
+
+.auth-form {
+    @apply flex flex-col;
+}
+
+.auth-form .btn {
+    @apply mt-5 py-2.5;
+}
+
+.auth-message {
+    @apply mt-4 text-center text-sm;
+}
+
+.auth-message.error {
+    @apply text-danger;
+}
+
+.auth-message.success {
+    @apply text-success;
+}
+
+@media (min-width: 640px) {
+    nav,
+    .data-table {
+        @apply text-base;
+    }
+
+    .welcome-hero {
+        @apply p-8;
+    }
+
+    .auth-card {
+        @apply p-8;
+    }
+
+    .auth-card h1 {
+        @apply text-3xl;
+    }
+}
+
+@media (min-width: 768px) {
+    #site-header {
+        @apply py-12;
+    }
+
+    #site-header h1 {
+        @apply text-[2.4rem];
+    }
+
+    .tagline {
+        @apply text-base;
+    }
+
+    .site-main {
+        @apply px-5;
+    }
+
+    .section-title {
+        @apply text-2xl;
+    }
+}
+
+@media print {
+    #site-header,
+    #site-footer,
+    .no-print {
+        display: none;
+    }
+}

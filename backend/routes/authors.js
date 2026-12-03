@@ -1,0 +1,1 @@
+module.exports = require('./crud')('authors', ['name', 'bio', 'is_filipino', 'photo_url']);
