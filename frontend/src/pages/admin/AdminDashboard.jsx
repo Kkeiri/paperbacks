@@ -162,7 +162,7 @@ function Reviews() {
   return (
     <>
       <section>
-        <h2 className="section-title">Story Reviews (per book)</h2>
+        <h2 className="section-title">Story Reviews</h2>
         <div className="table-wrap">
           <table className="data-table">
             <thead><tr><th>Book</th><th>Reader</th><th>Rating</th><th>Comment</th><th>Date</th><th></th></tr></thead>
