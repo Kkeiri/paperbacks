@@ -29,6 +29,7 @@ app.use('/api/categories', require('./routes/categories'));
 app.use('/api/authors', require('./routes/authors'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/admin', require('./routes/admin'));
+app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 app.get('/', (req, res) => res.send('Paperbacks API running'));
 
