@@ -45,7 +45,6 @@ export function AppProvider({ children }) {
     localStorage.setItem('user', JSON.stringify(u));
     setUser(u);
 
-    // a new random quote every time someone logs in
     const q = pickQuote();
     localStorage.setItem('quote', JSON.stringify(q));
     setQuote(q);

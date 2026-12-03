@@ -4,7 +4,6 @@ const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function sendResetEmail(to, name, link) {
-  // Email not set up yet: show the link in the backend terminal instead
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
     console.log(`\n[DEV] Email is not set up. Password reset link for ${to}:\n${link}\n`);
     return;

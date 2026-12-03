@@ -13,7 +13,7 @@ const BOOK_SELECT = `
   LEFT JOIN reviews r ON r.book_id = b.id
 `;
 
-// Find the author by name, or create a new author when the name is new
+
 async function resolveAuthor(body) {
   const name = String(body.author_name || '').trim();
   if (!name) return body.author_id || null;
@@ -28,7 +28,7 @@ async function resolveAuthor(body) {
   return created.insertId;
 }
 
-// READ all (query: ?search=&category=&filipino=1)
+
 router.get('/', async (req, res) => {
   try {
     const { search, category, filipino } = req.query;
@@ -57,7 +57,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// READ one
+
 router.get('/:id', async (req, res) => {
   try {
     const [rows] = await db.query(BOOK_SELECT + ' WHERE b.id = ? GROUP BY b.id', [req.params.id]);
@@ -68,7 +68,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// CREATE (admin)
+
 router.post('/', requireAuth, requireAdmin, async (req, res) => {
   try {
     const { title, category_id, description, price, stock, cover_url, is_filipino } = req.body;
@@ -87,7 +87,7 @@ router.post('/', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-// UPDATE (admin)
+
 router.put('/:id', requireAuth, requireAdmin, async (req, res) => {
   try {
     const { title, category_id, description, price, stock, cover_url, is_filipino } = req.body;
@@ -107,7 +107,7 @@ router.put('/:id', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-// DELETE (admin)
+
 router.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
   try {
     const [result] = await db.query('DELETE FROM books WHERE id = ?', [req.params.id]);

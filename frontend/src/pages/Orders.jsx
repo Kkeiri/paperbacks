@@ -57,7 +57,6 @@ function Modal({ title, onClose, children }) {
   );
 }
 
-// Delivery and book condition review (different from the story review on each book page)
 function ReviewForm({ order, onDone }) {
   const [delivery, setDelivery] = useState(0);
   const [condition, setCondition] = useState(0);

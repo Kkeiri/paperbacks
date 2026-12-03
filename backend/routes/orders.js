@@ -10,7 +10,7 @@ const STATUSES = ['pending', 'paid', 'shipped', 'delivered', 'cancelled'];
 const RETURN_STATUSES = ['requested', 'approved', 'rejected', 'completed'];
 const RETURN_DAYS = 7;
 
-// Automatic tracking updates when the admin changes the status
+
 const DEFAULT_EVENTS = {
   paid: ['Payment confirmed', 'Your payment was received. The seller is preparing your order.'],
   shipped: ['In transit', 'Your package was handed over to the courier.'],
@@ -24,7 +24,7 @@ const addEvent = (conn, orderId, title, description) =>
     [orderId, title, description || null]
   );
 
-// ---------- Place order ----------
+
 router.post('/', requireAuth, async (req, res) => {
   const { shipping_address, phone, region, payment_method, items } = req.body;
   if (!shipping_address || !phone || !Array.isArray(items) || !items.length) {
@@ -88,7 +88,7 @@ router.post('/', requireAuth, async (req, res) => {
   }
 });
 
-// ---------- My orders (with items, latest tracking update, review and return info) ----------
+
 router.get('/mine', requireAuth, async (req, res) => {
   try {
     const [orders] = await db.query(
@@ -127,7 +127,7 @@ router.get('/mine', requireAuth, async (req, res) => {
   }
 });
 
-// ---------- Admin: all orders ----------
+
 router.get('/', requireAuth, requireAdmin, async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -140,7 +140,7 @@ router.get('/', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-// ---------- Admin: delivery and book condition reviews ----------
+
 router.get('/admin/delivery-reviews', requireAuth, requireAdmin, async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -152,8 +152,6 @@ router.get('/admin/delivery-reviews', requireAuth, requireAdmin, async (req, res
     res.status(500).json({ message: err.message });
   }
 });
-
-// ---------- Admin: return requests ----------
 router.get('/admin/returns', requireAuth, requireAdmin, async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -179,7 +177,6 @@ router.put('/admin/returns/:id', requireAuth, requireAdmin, async (req, res) => 
   }
 });
 
-// ---------- One order (receipt and track package) - owner or admin ----------
 router.get('/:id', requireAuth, async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -226,7 +223,7 @@ router.get('/:id', requireAuth, async (req, res) => {
   }
 });
 
-// ---------- Admin: update delivery status ----------
+
 router.put('/:id/status', requireAuth, requireAdmin, async (req, res) => {
   const { status } = req.body;
   if (!STATUSES.includes(status)) return res.status(400).json({ message: 'Invalid status' });
@@ -273,7 +270,7 @@ router.put('/:id/status', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-// ---------- Admin: courier, tracking number and extra tracking updates ----------
+
 router.put('/:id/tracking', requireAuth, requireAdmin, async (req, res) => {
   try {
     const { courier, tracking_no, title, description } = req.body;
@@ -294,7 +291,7 @@ router.put('/:id/tracking', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-// ---------- Customer: cancel an unshipped order (stock goes back) ----------
+
 router.put('/:id/cancel', requireAuth, async (req, res) => {
   const conn = await db.getConnection();
   try {
@@ -323,7 +320,6 @@ router.put('/:id/cancel', requireAuth, async (req, res) => {
   }
 });
 
-// ---------- Customer: review the delivery and the physical condition of the books ----------
 router.post('/:id/delivery-review', requireAuth, async (req, res) => {
   try {
     const delivery = Number(req.body.delivery_rating);
@@ -360,7 +356,7 @@ router.post('/:id/delivery-review', requireAuth, async (req, res) => {
   }
 });
 
-// ---------- Customer: request a return (within 7 days of delivery) ----------
+
 router.post('/:id/return', requireAuth, async (req, res) => {
   try {
     const reason = String(req.body.reason || '').trim().slice(0, 100);

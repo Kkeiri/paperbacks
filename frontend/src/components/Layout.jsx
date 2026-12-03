@@ -53,17 +53,17 @@ export default function Layout() {
 
   const refresh = () => api('/orders/mine').then(setOrders).catch(() => {});
 
-  // refresh the order counts whenever the page changes
+
   useEffect(() => {
     if (isCustomer) refresh();
   }, [isCustomer, pathname]);
 
-  // close the orders panel when the page changes
+
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  // close the orders panel when clicking outside it
+
   useEffect(() => {
     const close = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false);

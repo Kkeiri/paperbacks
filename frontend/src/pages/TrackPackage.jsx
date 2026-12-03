@@ -32,7 +32,6 @@ export default function TrackPackage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      /* copy is not available in this browser */
     }
   };
 

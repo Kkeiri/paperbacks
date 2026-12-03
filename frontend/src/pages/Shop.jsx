@@ -25,7 +25,7 @@ export default function Shop() {
     api(`/books?${q}`).then(setBooks);
   }, [category, search]);
 
-  // show/hide arrows depending on scroll position
+
   const updateArrows = () => {
     const el = trackRef.current;
     if (!el) return;
@@ -39,7 +39,6 @@ export default function Shop() {
     return () => window.removeEventListener('resize', updateArrows);
   }, [cats]);
 
-  // keep the active tab visible
   useEffect(() => {
     trackRef.current
       ?.querySelector('.cat-tab.active')

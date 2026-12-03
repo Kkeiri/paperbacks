@@ -3,10 +3,6 @@ const bcrypt = require('bcryptjs');
 const db = require('../db');
 
 const router = express.Router();
-
-// Forgot password: set a new password using the account email.
-// There is no email link or code check here (school project / demo).
-// Add ALLOW_DIRECT_RESET=false to .env to turn this off before going live.
 router.post('/recover-password', async (req, res) => {
   try {
     if (process.env.ALLOW_DIRECT_RESET === 'false') {

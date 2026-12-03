@@ -9,14 +9,13 @@ export const TABS = [
   { key: 'return', label: 'To Return' },
 ];
 
-// Delivered order that can still be returned (7 days, no request yet)
 export const canReturn = (o) => {
   if (o.status !== 'delivered' || o.return_status) return false;
   const since = new Date(o.delivered_at || o.created_at).getTime();
   return Date.now() - since <= RETURN_DAYS * 24 * 60 * 60 * 1000;
 };
 
-// Which stage an order is in
+
 export function tabOf(o) {
   if (o.status === 'cancelled') return 'cancelled';
   if (o.return_status) return 'return';

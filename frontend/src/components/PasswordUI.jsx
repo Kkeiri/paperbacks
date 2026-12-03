@@ -47,7 +47,6 @@ const RuleIcon = ({ ok }) => (
   </svg>
 );
 
-// Password input with show / hide eye
 export function PasswordField({ id, label, value, onChange, action, autoComplete }) {
   const [show, setShow] = useState(false);
   return (
@@ -82,7 +81,6 @@ export function PasswordField({ id, label, value, onChange, action, autoComplete
   );
 }
 
-// Strength bar and the single rule: at least 6 characters
 export function StrengthRules({ password }) {
   const len = password.length;
   const ok = len >= MIN_LENGTH;
@@ -109,12 +107,6 @@ export function StrengthRules({ password }) {
   );
 }
 
-// Password card
-//   default: logged-in users change their password (current + new + confirm)
-//   recover: forgot password page (email + new + confirm, no current password)
-//   bare:    no white box around it (used inside the welcome-style card)
-//   full:    stretch to the full page width (used on the Account page)
-//   onDone:  called after the password was changed
 export function PasswordCard({ recover = false, bare = false, full = false, onDone }) {
   const empty = { email: '', current: '', next: '', confirm: '' };
   const [form, setForm] = useState(empty);

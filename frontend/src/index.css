@@ -175,7 +175,7 @@ nav {
     @apply text-brand font-bold border-brand;
 }
 
-/* Shop category bar with scroll arrows */
+
 .cat-bar {
     @apply flex items-center gap-2 mb-5 border-b-2 border-line;
 }

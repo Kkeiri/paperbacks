@@ -70,7 +70,7 @@ export function BookCard({ book }) {
         <Stars value={book.avg_rating} /> ({book.review_count})
       </p>
 
-      {/* price + buttons pinned to the bottom so every card lines up */}
+      {}
       <div className="mt-auto pt-2 flex flex-col items-center">
         <p className="font-bold my-1">{peso(book.price)}</p>
         {out ? (

@@ -12,7 +12,6 @@ export default function Home() {
     api('/books').then(setBooks);
   }, []);
 
-  // only show books that already have a cover on the home page
   const withCover = books.filter((b) => b.cover_url);
   const classics = withCover.filter((b) => b.category_name === 'Classic Literature').slice(0, 4);
   const filipino = withCover.filter((b) => b.category_name === 'Filipino').slice(0, 4);

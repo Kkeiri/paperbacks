@@ -9,8 +9,6 @@ export default function Crud({ title, endpoint, fields, columns, toPayload = (f)
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
   const [msg, setMsg] = useState('');
-
-  // Category -> Categories, Book -> Books, Author -> Authors
   const plural = title.endsWith('y') ? `${title.slice(0, -1)}ies` : `${title}s`;
 
   const load = () => api(endpoint).then(setRows).catch((e) => setMsg(e.message));
