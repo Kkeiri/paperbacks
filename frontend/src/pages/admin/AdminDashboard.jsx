@@ -56,6 +56,7 @@ function Summary() {
     const st = String(o.status || '').toLowerCase();
     if (st in statusCount) statusCount[st] += 1;
   });
+  statusCount.paid = statusCount.paid + statusCount.shipped + statusCount.delivered;
 
   const dist = Object.fromEntries(s.reviews.distribution.map((d) => [d.rating, d.count]));
 
